@@ -22,4 +22,14 @@ public class CepController {
     public ResponseEntity<ViaCepResponse> consultarCep(@PathVariable String cep) {
         return ResponseEntity.ok(viaCepService.buscarEnderecoPorCep(cep));
     }
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello, World!";
+    }
+
+    @GetMapping("/frango/{name}")
+    public boolean isFrango(@PathVariable String name) {
+        return name.equalsIgnoreCase("pedoconha");
+    }
 }
